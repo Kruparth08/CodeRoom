@@ -4,16 +4,12 @@ import authRouter from './routes/auth.js';
 import executeRouter from './routes/execute.js';
 import roomsRouter from './routes/rooms.js';
 import { isMongoConnected } from './config/db.js';
+import { createCorsOptions } from './config/cors.js';
 
 export function createApp() {
   const app = express();
 
-  app.use(
-    cors({
-      origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
-      credentials: true,
-    })
-  );
+  app.use(cors(createCorsOptions()));
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {

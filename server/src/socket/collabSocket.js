@@ -1,6 +1,7 @@
 import { Server } from 'socket.io';
 import * as Y from 'yjs';
 import { findRoomById, updateRoomById } from '../repositories/roomRepository.js';
+import { createCorsOptions } from '../config/cors.js';
 
 const activeRooms = new Map();
 let ioRef = null;
@@ -83,11 +84,7 @@ async function flushPersist(roomId, state) {
 
 export function attachCollabSocket(httpServer, clientOrigin) {
   const io = new Server(httpServer, {
-    cors: {
-      origin: clientOrigin,
-      methods: ['GET', 'POST'],
-      credentials: true,
-    },
+    cors: createCorsOptions(clientOrigin),
   });
   ioRef = io;
 

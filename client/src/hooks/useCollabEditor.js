@@ -88,7 +88,8 @@ export function useCollabEditor({
       color: userColor,
     });
 
-    const socket = io('/', {
+    const backendUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+    const socket = io(backendUrl || '/', {
       transports: ['websocket', 'polling'],
     });
     socketRef.current = socket;
